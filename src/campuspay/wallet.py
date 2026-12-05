@@ -26,27 +26,27 @@ class Wallet:
     profile: str = "standard"
 
     def __post_init__(self) -> None:
-        # TODO [Student B - Cycle 1]: Implement validation checks!
-        # 1. If balance_cents < 0 -> raise NegativeBalanceError
-        # 2. If profile not in VALID_PROFILES -> raise InvalidProfileError
-        raise NotImplementedError("Student B: implement __post_init__ validation in Cycle 1!")
+        if self.balance_cents < 0:
+            raise NegativeBalanceError(
+                "Balance cannot be negative"
+        )
+
+        if self.profile not in VALID_PROFILES:
+           raise InvalidProfileError(
+                "Invalid student profile"
+        )
 
 
 def calculate_discount(amount_cents: int, profile: str) -> int:
-    """Calculates the discount in cents to be subtracted from a purchase amount.
+    if amount_cents < 0:
+        raise ValueError("Amount cannot be negative")
 
-    Rules:
-        - If amount_cents < 0: raise ValueError("Amount cannot be negative")
-        - If profile == 'boursier': 20% discount (round to nearest integer cent)
-        - If profile == 'standard': 0 cents discount (no discount)
-        - If profile is not recognized: raise InvalidProfileError
+    if profile == "boursier":
+        return int(round(amount_cents * 0.20))
 
-    Args:
-        amount_cents: Initial price in euro cents.
-        profile: Student profile type ('standard' or 'boursier').
+    if profile == "standard":
+        return 0
 
-    Returns:
-        Discount amount in cents.
-    """
-    # TODO [Student B - Cycle 1]: Implement discount calculation!
+    raise InvalidProfileError("Invalid student profile")
+    
     raise NotImplementedError("Student B: implement calculate_discount in Cycle 1!")
